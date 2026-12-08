@@ -147,9 +147,10 @@ REM **************************************************************
 REM **************************************************************
 REM START - "Sleep" before Processing Files
 REM **************************************************************
-echo %time% - Files are available, "sleeping" for 3 minutes... >> %Log%
-sleep 180
-echo %time% - ...done "sleeping". >> %Log%
+echo %time% - Files are available, "timeout" for 3 minutes... >> %Log%
+echo timeout /t 180 /nobreak >> %Log%
+timeout /t 180 /nobreak >> %Log%
+echo %time% - ...done with "timeout". >> %Log%
 REM **************************************************************
 REM END - "Sleep" before Processing Files
 REM **************************************************************
