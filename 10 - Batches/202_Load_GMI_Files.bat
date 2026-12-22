@@ -3,9 +3,22 @@ SET "FILE_NAME=%~nx0"
 
 CALL C:\HCC\Code\Batches\Batch_Logger.bat %THE_FULL_PATH% START
 
-DEL C:\HCC\Files\202_Load_GMI_Files.log
+REM **************************************************************
+REM START - Generate %TODAY%
+REM **************************************************************
+set "YYYY=%DATE:~10,4%"
+set "MM=%DATE:~4,2%"
+set "DD=%DATE:~7,2%"
+set "TODAY=%YYYY%%MM%%DD%"
+REM **************************************************************
+REM END - Generate %TODAY%
+REM **************************************************************
 
-SET Log=C:\HCC\Files\202_Load_GMI_Files.log
+SET Log=C:\HCC\Logs\202_Load_GMI_Files_%TODAY%.log
+
+echo TODAY: %TODAY% >> %Log%
+
+echo Log: %Log% >> %Log%
 
 echo CD \HCC\Files >> %Log%
 CD \HCC\Files >> %Log%
@@ -74,12 +87,12 @@ REM **************************************************************
 REM **************************************************************
 REM START - Generate File Variables
 REM **************************************************************
-SET DOREMAILA3_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\DOREMAILA320261008.zip"
-SET GMIMNYF1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GMIMNYF120261008.zip"
-SET GMIPOSF1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GMIPOSF120261008.zip"
-SET GMIST4F1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GMIST4F120261008.zip"
-SET GNACMFF1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GNACMFF120261008.zip"
-SET GNACMFF4_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GNACMFF420261008.zip"
+SET DOREMAILA3_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\DOREMAILA3%YESTERDAY%.zip"
+SET GMIMNYF1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GMIMNYF1%YESTERDAY%.zip"
+SET GMIPOSF1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GMIPOSF1%YESTERDAY%.zip"
+SET GMIST4F1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GMIST4F1%YESTERDAY%.zip"
+SET GNACMFF1_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GNACMFF1%YESTERDAY%.zip"
+SET GNACMFF4_ZIP_File="\\dormansftp1.file.core.windows.net\sftp\GMI\Dorman Reports\GNACMFF4%YESTERDAY%.zip"
 
 echo DOREMAILA3_ZIP_File: %DOREMAILA3_ZIP_File% >> %Log%
 echo GMIMNYF1_ZIP_File: %GMIMNYF1_ZIP_File% >> %Log%
@@ -96,32 +109,32 @@ REM START - Check For Files
 REM **************************************************************
 :CHECK_FOR_FILES
 IF NOT EXIST %DOREMAILA3_ZIP_File% (
-	echo %DOREMAILA3_ZIP_File% is not available... >> %Log%
+	echo %time% - %DOREMAILA3_ZIP_File% is not available... >> %Log%
 	GOTO SNOOZE
 )
 
 IF NOT EXIST %GMIMNYF1_ZIP_File% (
-	echo %GMIMNYF1_ZIP_File% is not available... >> %Log%
+	echo %time% - %GMIMNYF1_ZIP_File% is not available... >> %Log%
 	GOTO SNOOZE
 )
 
 IF NOT EXIST %GMIPOSF1_ZIP_File% (
-	echo %GMIPOSF1_ZIP_File% is not available... >> %Log%
+	echo %time% - %GMIPOSF1_ZIP_File% is not available... >> %Log%
 	GOTO SNOOZE
 )
 
 IF NOT EXIST %GMIST4F1_ZIP_File% (
-	echo %GMIST4F1_ZIP_File% is not available... >> %Log%
+	echo %time% - %GMIST4F1_ZIP_File% is not available... >> %Log%
 	GOTO SNOOZE
 )
 
 IF NOT EXIST %GNACMFF1_ZIP_File% (
-	echo %GNACMFF1_ZIP_File% is not available... >> %Log%
+	echo %time% - %GNACMFF1_ZIP_File% is not available... >> %Log%
 	GOTO SNOOZE
 )
 
 IF NOT EXIST %GNACMFF4_ZIP_File% (
-	echo %GNACMFF4_ZIP_File% is not available... >> %Log%
+	echo %time% - %GNACMFF4_ZIP_File% is not available... >> %Log%
 	GOTO SNOOZE
 )
 
