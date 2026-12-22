@@ -1171,6 +1171,84 @@ REM END - Account Number Group Buckingham_Global_Advisors
 REM **************************************************************************************************************
 
 REM **************************************************************************************************************
+REM START - Account Number Group Fratila
+REM **************************************************************************************************************
+echo DEL GMIMNYF1_File_Current_Fratila.csv >> %Log%
+DEL GMIMNYF1_File_Current_Fratila.csv >> %Log%
+
+echo bcp "EXEC [dbo].[PROC_Dump_GMIMNYF1_File_Current_by_Account_Number_Group] 'Fratila'" queryout GMIMNYF1_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIMNYF1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+bcp "EXEC [dbo].[PROC_Dump_GMIMNYF1_File_Current_by_Account_Number_Group] 'Fratila'" queryout GMIMNYF1_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIMNYF1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+IF %errorlevel% NEQ 0 GOTO GENERROR
+
+echo DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+
+echo COPY GMIMNYF1_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+COPY GMIMNYF1_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+
+echo DEL GMIPOSF1_File_Current_Fratila.csv >> %Log%
+DEL GMIPOSF1_File_Current_Fratila.csv >> %Log%
+
+echo bcp "EXEC [dbo].[PROC_Dump_GMIPOSF1_File_Current_by_Account_Number_Group] 'Fratila'" queryout GMIPOSF1_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIPOSF1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+bcp "EXEC [dbo].[PROC_Dump_GMIPOSF1_File_Current_by_Account_Number_Group] 'Fratila'" queryout GMIPOSF1_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIPOSF1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+IF %errorlevel% NEQ 0 GOTO GENERROR
+
+echo DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_POSF1_File_%YESTERDAY%.csv" >> %Log%
+DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_POSF1_File_%YESTERDAY%.csv" >> %Log%
+
+echo COPY GMIPOSF1_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_POSF1_File_%YESTERDAY%.csv" >> %Log%
+COPY GMIPOSF1_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_POSF1_File_%YESTERDAY%.csv" >> %Log%
+
+echo DEL GMIST4F1_File_Current_Fratila.csv >> %Log%
+DEL GMIST4F1_File_Current_Fratila.csv >> %Log%
+
+echo bcp "EXEC [dbo].[PROC_Dump_GMIST4F1_File_Current_by_Account_Number_Group] 'Fratila'" queryout GMIST4F1_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIST4F1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+bcp "EXEC [dbo].[PROC_Dump_GMIST4F1_File_Current_by_Account_Number_Group] 'Fratila'" queryout GMIST4F1_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIST4F1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+IF %errorlevel% NEQ 0 GOTO GENERROR
+
+echo DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_ST4F1_File_%YESTERDAY%.csv" >> %Log%
+DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_ST4F1_File_%YESTERDAY%.csv" >> %Log%
+
+echo COPY GMIST4F1_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_ST4F1_File_%YESTERDAY%.csv" >> %Log%
+COPY GMIST4F1_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_ST4F1_File_%YESTERDAY%.csv" >> %Log%
+
+echo DEL DTN_File_Current_Fratila.csv >> %Log%
+DEL DTN_File_Current_Fratila.csv >> %Log%
+
+echo bcp "EXEC [dbo].[PROC_Generate_DTN_File_by_Account_Number_Group] 'Fratila'" queryout DTN_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIST4F1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+bcp "EXEC [dbo].[PROC_Generate_DTN_File_by_Account_Number_Group] 'Fratila'" queryout DTN_File_Current_Fratila.csv -f C:\HCC\Code\Format_Files\GMIST4F1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+IF %errorlevel% NEQ 0 GOTO GENERROR
+
+echo DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_DTNF1_File_%YESTERDAY%.csv" >> %Log%
+DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_DTNF1_File_%YESTERDAY%.csv" >> %Log%
+
+echo COPY DTN_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_DTNF1_File_%YESTERDAY%.csv" >> %Log%
+COPY DTN_File_Current_Fratila.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Fratila\Fratila_DTNF1_File_%YESTERDAY%.csv" >> %Log%
+REM **************************************************************************************************************
+REM END - Account Number Group Fratila
+REM **************************************************************************************************************
+
+REM **************************************************************************************************************
+REM START - Office Group RedPine
+REM **************************************************************************************************************
+echo DEL GMIMNYF1_File_Current_RedPine.csv >> %Log%
+DEL GMIMNYF1_File_Current_RedPine.csv >> %Log%
+
+echo bcp "EXEC [dbo].[PROC_Dump_GMIMNYF1_File_Current_by_Office_Group] 'RedPine'" queryout GMIMNYF1_File_Current_RedPine.csv -f C:\HCC\Code\Format_Files\GMIMNYF1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+bcp "EXEC [dbo].[PROC_Dump_GMIMNYF1_File_Current_by_Office_Group] 'RedPine'" queryout GMIMNYF1_File_Current_RedPine.csv -f C:\HCC\Code\Format_Files\GMIMNYF1_File.xml -m50 -d gmidata -S ncusprdsql01.database.windows.net -U dorsqladmin -P bjTT6hw$ig9Bkq >> %Log%
+IF %errorlevel% NEQ 0 GOTO GENERROR
+
+echo DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Gigatrade\Red Pine MNY\RedPine_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+DEL "\\dormansftp1.file.core.windows.net\sftp\GMI\Gigatrade\Red Pine MNY\RedPine_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+
+echo COPY GMIMNYF1_File_Current_RedPine.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Gigatrade\Red Pine MNY\RedPine_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+COPY GMIMNYF1_File_Current_RedPine.csv "\\dormansftp1.file.core.windows.net\sftp\GMI\Gigatrade\Red Pine MNY\RedPine_MNYF1_File_%YESTERDAY%.csv" >> %Log%
+
+REM **************************************************************************************************************
+REM END - Office Group RedPine
+REM **************************************************************************************************************
+
+REM **************************************************************************************************************
 REM START - Save off GBLRSKRTG.CSV
 REM **************************************************************************************************************
 echo CD \HCC\Files\Top_Day >> %Log%
